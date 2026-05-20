@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rochelle's Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #faf3e0;
+      --surface: #e8f4f4;
+      --border: #b2d8d8;
+      --accent: #0d7377;
+      --accent2: #c8a951;
+      --text: #1a2e2e;
+      --muted: #5a7a7a;
+      --card: #f5fafa;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 999; opacity: .35;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 2.5rem;
+      background: rgba(250,243,224,.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.3rem;
+      color: var(--accent); letter-spacing: -.5px;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: .9rem; font-weight: 500; letter-spacing: .03em;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 7rem 2.5rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-blob {
+      position: absolute; top: -10%; right: -5%;
+      width: 55vw; height: 55vw; max-width: 700px; max-height: 700px;
+      background: radial-gradient(circle at 40% 40%, #0d737722 0%, #c8a95111 50%, transparent 70%);
+      border-radius: 50%; filter: blur(60px);
+      animation: blobFloat 8s ease-in-out infinite alternate;
+    }
+    @keyframes blobFloat { from { transform: translateY(0) scale(1); } to { transform: translateY(-40px) scale(1.05); } }
+
+    .hero-content { max-width: 760px; position: relative; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: #0d737718; border: 1px solid #0d737744;
+      color: var(--accent); font-size: .8rem; font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: .35rem .9rem; border-radius: 99px; margin-bottom: 1.8rem;
+      animation: fadeUp .7s ease both;
+    }
+    .hero-badge::before { content: '●'; font-size: .55rem; animation: blink 1.5s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    h1 {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      line-height: 1.05; letter-spacing: -2px;
+      animation: fadeUp .7s .1s ease both;
+    }
+    h1 span { color: var(--accent); }
+    h1 em { color: var(--accent2); font-style: normal; }
+
+    .hero-sub {
+      font-size: 1.15rem; color: var(--muted); max-width: 520px;
+      margin-top: 1.5rem; font-weight: 300;
+      animation: fadeUp .7s .2s ease both;
+    }
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      margin-top: 2.5rem;
+      animation: fadeUp .7s .3s ease both;
+    }
+    .btn {
+      display: inline-block; padding: .85rem 2rem;
+      border-radius: 8px; font-weight: 600; font-size: .95rem;
+      text-decoration: none; transition: transform .2s, box-shadow .2s;
+      cursor: pointer; border: none;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+      box-shadow: 0 4px 24px #0d737744;
+    }
+    .btn-primary:hover { box-shadow: 0 6px 32px #0d737766; }
+    .btn-ghost {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--muted); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 2.5rem; max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: .78rem; font-weight: 700; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: .8rem;
+    }
+    h2 {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -1px; line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .section-intro { color: var(--muted); max-width: 480px; font-size: 1.05rem; margin-bottom: 3rem; }
+
+    /* ── ABOUT ── */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .about-img-wrap {
+      aspect-ratio: 1; background: var(--card);
+      border-radius: 20px; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; position: relative;
+    }
+    .about-avatar {
+      width: 90%;
+      height: 90%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: avatarFloat 4s ease-in-out infinite alternate;
+    }
+    .about-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    @keyframes avatarFloat { from{transform:translateY(0)} to{transform:translateY(-12px)} }
+    .about-img-wrap::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 80%, #0d737718 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .about-text h2 { margin-bottom: .8rem; }
+    .about-text p { color: var(--muted); margin-bottom: 1rem; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+    .tag {
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--text); font-size: .8rem; font-weight: 500;
+      padding: .35rem .85rem; border-radius: 6px;
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--surface); border-radius: 24px; max-width: 1100px; }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+    .skill-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.5rem;
+      transition: border-color .2s, transform .2s;
+    }
+    .skill-card:hover { border-color: var(--accent2); transform: translateY(-3px); }
+    .skill-icon { font-size: 2rem; margin-bottom: .8rem; }
+    .skill-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: .3rem; }
+    .skill-desc { font-size: .8rem; color: var(--muted); }
+    .skill-bar { height: 4px; background: var(--border); border-radius: 4px; margin-top: 1rem; overflow: hidden; }
+    .skill-fill { height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent)); border-radius: 4px; animation: fillBar 1.2s ease both; }
+    @keyframes fillBar { from{width:0} }
+
+    /* ── PROJECTS ── */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    .project-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .project-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px #0d737722; }
+    .project-thumb {
+      height: 180px; display: flex; align-items: center; justify-content: center;
+      font-size: 4rem; position: relative;
+    }
+    .project-body { padding: 1.5rem; }
+    .project-tags { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: .8rem; }
+    .project-tag {
+      font-size: .72rem; font-weight: 600; letter-spacing: .05em;
+      padding: .2rem .6rem; border-radius: 4px;
+      background: #0d737720; color: var(--accent);
+    }
+    .project-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.15rem; margin-bottom: .5rem; }
+    .project-desc { font-size: .88rem; color: var(--muted); margin-bottom: 1.2rem; }
+    .project-links { display: flex; gap: .8rem; }
+    .project-link {
+      font-size: .82rem; font-weight: 600; color: var(--accent);
+      text-decoration: none; display: flex; align-items: center; gap: .3rem;
+    }
+    .project-link:hover { text-decoration: underline; }
+
+    /* ── CONTACT ── */
+    #contact { text-align: center; }
+    .contact-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 24px; padding: 4rem 3rem;
+      max-width: 640px; margin: 0 auto;
+      position: relative; overflow: hidden;
+    }
+    .contact-box::before {
+      content: ''; position: absolute; top: -60%; left: -20%;
+      width: 140%; height: 200%;
+      background: radial-gradient(ellipse at 50% 0%, #c8a95114 0%, transparent 60%);
+    }
+    .contact-box h2 { margin-bottom: .8rem; }
+    .contact-box p { color: var(--muted); margin-bottom: 2rem; }
+    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+    .social-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-size: .9rem;
+        font-weight: 500;
+        padding: .7rem 1.4rem;
+        border-radius: 10px;
+        text-decoration: none;
+        transition: border-color .2s, background .2s, transform .2s;
+        cursor: pointer;
+      }
+
+      .social-btn:hover {
+        border-color: var(--accent);
+        background: #0d737710;
+        transform: translateY(-2px);
+      }
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted); font-size: .85rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 680px) {
+      nav { padding: 1rem 1.2rem; }
+      .nav-links { gap: 1.2rem; }
+      .hero { padding: 6rem 1.2rem 3rem; }
+      section { padding: 4rem 1.2rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .about-img-wrap { max-width: 260px; margin: 0 auto; }
+      .contact-box { padding: 2.5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Rochelle.dev</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-blob"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Available for work</div>
+    <h1>Hi, I'm <span>Rochelle</span><br>a <em>System Analyst</em><br>& Designer.</h1>
+    <p class="hero-sub">I am a system analyst and designer focused on creating efficient, user-friendly systems and web solutions. I specialize in translating ideas into practical, real-world applications, with a strong interest in healthcare technology.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">See My Work ↓</a>
+      <a href="#contact" class="btn btn-ghost">Let's Talk →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap">
+      <div class="about-avatar"><img src="lusingpangit.png" alt="Rochelle"></div>
+    </div>
+    <div class="about-text">
+      <div class="section-label">About Me</div>
+      <h2>Turning curiosity into design.</h2>
+      <p>I'm Rochelle, a beginner system analyst and designer with a background in healthcare administration. I work at Paragon Diagnostics Multi-Specialty Clinic and discovered my love for analysis and designing while finding ways to make clinic processes better through technology.</p>
+      <p>I'm driven by the idea that great design and smart tools can improve patient experiences. When I'm not designing, I'm learning new skills, sipping coffee, and dreaming up my next project.</p>
+      <div class="tag-list">
+        <span class="tag">🎓 Self-taught</span>
+        <span class="tag">🌏 Philippines</span>
+        <span class="tag">🏥 Healthcare Tech</span>
+        <span class="tag">☕ Coffee lover</span>
+        <span class="tag">🚀 Fast learner</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I Know</div>
+  <h2>My Skills</h2>
+  <p class="section-intro">I'm learning every day. Here are the technologies I've been working with:</p>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">HTML</div>
+      <div class="skill-desc">Building the structure of web pages</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-name">CSS</div>
+      <div class="skill-desc">Styling and making things look great</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⚡</div>
+      <div class="skill-name">JavaScript</div>
+      <div class="skill-desc">Adding interactivity to websites</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⚛️</div>
+      <div class="skill-name">React</div>
+      <div class="skill-desc">Currently learning this framework</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:50%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🐙</div>
+      <div class="skill-name">Git & GitHub</div>
+      <div class="skill-desc">Version control and collaboration</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📱</div>
+      <div class="skill-name">Responsive Design</div>
+      <div class="skill-desc">Making sites work on all screens</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">My Work</div>
+  <h2>Projects</h2>
+  <p class="section-intro">A few things I've built while learning. More coming soon!</p>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-thumb" style="background: linear-gradient(135deg, #b8e8f044, #fde8f0);">🏥</div>
+      <div class="project-body">
+        <div class="project-tags"><span class="project-tag">HTML</span><span class="project-tag">CSS</span><span class="project-tag">JS</span></div>
+        <div class="project-title">Laboratory Information System for Paragon Diagnostics and Multi-Specialty Clinic</div>
+        <div class="project-desc">A responsive website for Paragon Diagnostics Multi-Specialty Clinic — a trusted healthcare facility offering a wide range of diagnostic services and specialist consultations. The site features an online appointment system, department directory, and patient information portal to make healthcare access easier and faster for every patient.</div>
+        <div class="project-links"></div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb" style="background: linear-gradient(135deg, #c9a8f044, #fde8f0);">🚗</div>
+      <div class="project-body">
+        <div class="project-tags"><span class="project-tag">HTML</span><span class="project-tag">CSS</span><span class="project-tag">JS</span></div>
+        <div class="project-title">Auto-Solution Booking and Records System</div>
+        <div class="project-desc">A comprehensive system for managing bookings and records in a healthcare setting. Features include appointment scheduling, patient management, and automated reminders.</div>
+        <div class="project-links"></div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb" style="background: linear-gradient(135deg, #f9b8d044, #fde8f0);">⚕️</div>
+      <div class="project-body">
+        <div class="project-tags"><span class="project-tag">HTML</span><span class="project-tag">CSS</span><span class="project-tag">JS</span></div>
+        <div class="project-title">Information System Development and Technology Plan for Barangay Magsaysay Health Center in Carmen, Davao del Norte, Philippines</div>
+        <div class="project-desc">A simple information system development plan for a local health center.</div>
+        <div class="project-links"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+ <div class="contact-links">
+      <a href="mailto:rochellelabajo450@gmail.com" class="social-btn">📧 Email Me</a>
+      <a href="https://www.linkedin.com/in/labajo-rochelle-a553742a0/" class="social-btn">💼 LinkedIn</a>
+      <a href="https://www.facebook.com/share/1ECjhYKXdZ/" class="social-btn">📘 Facebook</a>
+      <a href="tel:+639949756776" class="social-btn">📱 Phone Number</a>
+    </div>
+</section>
+
+<footer>
+  <p>Designed & built by <strong>Rochelle</strong> with ❤️ &nbsp;·&nbsp; 2025</p>
+</footer>
+
+<script>
+  // Fade-in sections on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = 1;
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('section, .project-card, .skill-card').forEach(el => {
+    el.style.opacity = 0;
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity .6s ease, transform .6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
